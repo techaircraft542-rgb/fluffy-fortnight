@@ -4,34 +4,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Megapari Brazil | Seu Portal para Entretenimento Premium</title>
+  <title>MP Brasil | Menos Ruído. Mais Clareza.</title>
   <meta name="description"
-    content="Tenha acesso instantâneo à Megapari Brazil. Menos ruído, mais clareza — análises diárias estruturadas, acesso rápido, seguro e disponível 24/7." />
+    content="Acesse a MP Brasil em segundos. Análises diárias estruturadas, acesso rápido, seguro e disponível 24/7 — totalmente gratuito." />
   <meta name="keywords"
-    content="Megapari Brazil, Megapari Brasil, entretenimento premium, acesso instantâneo, análises diárias, plataforma Brasil" />
-  <meta name="author" content="Megapari Brazil" />
+    content="MP Brasil, MP Brazil, acesso instantâneo, análises diárias, plataforma Brasil, benefícios exclusivos, 24/7" />
+  <meta name="author" content="MP Brasil" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#e11d48" />
+  <meta name="theme-color" content="#26282b" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:site_name" content="Megapari Brazil" />
-  <meta property="og:title" content="Megapari Brazil | Menos Ruído. Mais Clareza." />
+  <meta property="og:site_name" content="MP Brasil" />
+  <meta property="og:title" content="MP Brasil | Menos Ruído. Mais Clareza." />
   <meta property="og:description"
     content="Receba análises diárias estruturadas e atualizações importantes. Simples, claro e totalmente gratuito." />
   <meta property="og:url" content="https://trk.resiliencemedia.tech/c/6b06b9a400175d477857?aff=jimmy" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Megapari Brazil | Menos Ruído. Mais Clareza." />
+  <meta name="twitter:title" content="MP Brasil | Menos Ruído. Mais Clareza." />
   <meta name="twitter:description"
-    content="Tenha acesso instantâneo à Megapari Brazil. Simples, claro, seguro e totalmente gratuito." />
+    content="Tenha acesso instantâneo à MP Brasil. Simples, claro, seguro e totalmente gratuito." />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="shortcut icon" href="favicon.svg" />
   <link rel="apple-touch-icon" href="favicon.svg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -47,14 +48,14 @@
             display: ['Poppins', 'sans-serif'],
           },
           colors: {
-            mega: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              400: '#fb7185',
-              500: '#f43f5e',
-              600: '#e11d48',
-              700: '#be123c',
-              900: '#881337',
+            mp: {
+              bg: '#26282b',
+              surface: '#313438',
+              card: '#2d3034',
+              red: '#e5392c',
+              redHover: '#f0473a',
+              blue: '#1296db',
+              blueDark: '#0b7bb8',
             },
           },
         },
@@ -64,117 +65,124 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body class="bg-white text-slate-900 antialiased selection:bg-rose-200 selection:text-rose-950 overflow-x-hidden">
+<body class="bg-mp-bg text-white antialiased selection:bg-mp-red/40 selection:text-white overflow-x-hidden">
 
-  <!-- NAVBAR -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg border-b border-rose-500/15">
-    <div class="max-w-6xl mx-auto px-6 h-[74px] flex items-center justify-between">
-      <a href="#" class="logo font-display font-extrabold text-2xl tracking-tight text-slate-900 flex items-center gap-2">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-rose-600 to-orange-500 text-white text-sm font-bold shadow-md shadow-rose-500/30">MP</span>
-        <span>Mega<span class="text-rose-600">pari</span> <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 align-middle">BR</span></span>
+  <!-- NAVBAR (Megapari Charcoal + Blue Accent Strip) -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-[#2b2e33]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-[68px] flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white flex items-center gap-1">
+          <span>MP</span>
+          <span class="inline-block h-2 w-2 rounded-full bg-mp-red mx-0.5"></span>
+          <span class="text-mp-blue">BRASIL</span>
+        </span>
+        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-mp-blue/20 text-sky-300 border border-mp-blue/40">
+          PT-BR
+        </span>
       </a>
-      <a href="https://trk.resiliencemedia.tech/c/6b06b9a400175d477857?aff=jimmy"
-        class="btn-shimmer inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-orange-500 px-5 sm:px-6 py-2.5 text-sm sm:text-[0.95rem] font-semibold text-white shadow-lg shadow-rose-500/30 hover:shadow-rose-600/45 hover:-translate-y-0.5 transition-all duration-200">
+
+      <button type="button" onclick="handleJoin()"
+        class="btn-shimmer cursor-pointer inline-flex items-center gap-2 rounded-md bg-mp-red hover:bg-mp-redHover px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-mp-red/30 hover:-translate-y-0.5 transition-all duration-200">
         <span>Entrar Agora</span>
         <span class="arrow transition-transform duration-200">→</span>
-      </a>
+      </button>
     </div>
+    <!-- Signature Blue Sub-bar -->
+    <div class="h-[3px] w-full bg-gradient-to-r from-mp-blue via-sky-400 to-mp-red"></div>
   </header>
 
   <!-- HERO -->
-  <section class="relative pt-36 sm:pt-44 pb-24 sm:pb-32 overflow-hidden">
-    <!-- Animated Background Orbs & Grid -->
-    <div class="hero-grid absolute inset-0 pointer-events-none"></div>
-    <div class="orb orb-1 pointer-events-none"></div>
-    <div class="orb orb-2 pointer-events-none"></div>
+  <section class="relative pt-36 sm:pt-44 pb-24 sm:pb-28 overflow-hidden hero-pattern">
+    <div class="orb orb-blue pointer-events-none"></div>
+    <div class="orb orb-red pointer-events-none"></div>
 
     <div class="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center">
       <!-- Live Pill -->
-      <div class="reveal inline-flex items-center gap-2 rounded-full bg-rose-50/90 border border-rose-500/30 px-4 py-1.5 text-xs sm:text-sm font-semibold text-rose-800 shadow-sm mb-7">
+      <div class="reveal inline-flex items-center gap-2 rounded-full bg-mp-blue/15 border border-mp-blue/45 px-4 py-1.5 text-xs sm:text-sm font-semibold text-sky-300 shadow-sm mb-7">
         <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mp-red opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-mp-red"></span>
         </span>
         <span>Simples. Claro. Totalmente GRATUITO.</span>
       </div>
 
-      <h1 class="reveal font-display font-extrabold text-4xl sm:text-6xl lg:text-[4rem] leading-[1.12] tracking-tight text-slate-900 mb-6">
+      <h1 class="reveal font-display font-extrabold text-4xl sm:text-6xl lg:text-[4rem] leading-[1.12] tracking-tight text-white mb-6">
         Menos Ruído.<br />
-        <span class="gradient-text-animated">Mais Clareza.</span>
+        <span class="gradient-text-mp">Mais Clareza.</span>
       </h1>
 
-      <p class="reveal max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+      <p class="reveal max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
         Receba análises diárias estruturadas e atualizações importantes entregues diretamente em nossa plataforma.
       </p>
 
-      <p class="reveal font-display font-bold text-base sm:text-lg text-slate-900 tracking-wide mb-5">
+      <p class="reveal font-display font-bold text-base sm:text-lg text-white tracking-wide mb-5">
         Participe Hoje. <span class="inline-block animate-bounce-subtle">🚀</span>
       </p>
 
       <div class="reveal">
-        <a href="https://trk.resiliencemedia.tech/c/6b06b9a400175d477857?aff=jimmy"
-          class="btn-primary-glow btn-shimmer group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-rose-600 via-red-500 to-orange-500 px-9 sm:px-11 py-4 sm:py-[18px] text-base sm:text-lg font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03]">
+        <button type="button" onclick="handleJoin()"
+          class="btn-primary-glow btn-shimmer cursor-pointer group inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-mp-red to-[#f0473a] px-9 sm:px-11 py-4 sm:py-[18px] text-base sm:text-lg font-bold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03]">
           <span>Entrar Agora — É Grátis</span>
           <span class="arrow inline-block transition-transform duration-200 group-hover:translate-x-1.5">→</span>
-        </a>
+        </button>
       </div>
 
-      <!-- Subtle trust strip -->
-      <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
-        <span class="flex items-center gap-1.5"><span class="text-rose-600 font-bold">✓</span> Acesso em 60s</span>
-        <span class="flex items-center gap-1.5"><span class="text-rose-600 font-bold">✓</span> 100% Gratuito</span>
-        <span class="flex items-center gap-1.5"><span class="text-rose-600 font-bold">✓</span> Suporte 24/7 no Brasil</span>
+      <!-- Trust strip -->
+      <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400 font-medium">
+        <span class="flex items-center gap-1.5"><span class="text-mp-blue font-bold">✓</span> Acesso em 60s</span>
+        <span class="flex items-center gap-1.5"><span class="text-mp-red font-bold">✓</span> 100% Gratuito</span>
+        <span class="flex items-center gap-1.5"><span class="text-mp-blue font-bold">✓</span> Suporte 24/7 no Brasil</span>
       </div>
     </div>
   </section>
 
   <!-- FEATURES -->
-  <section class="relative py-24 sm:py-28 bg-gradient-to-b from-rose-50/60 via-orange-50/30 to-white border-y border-rose-500/10">
+  <section class="relative py-20 sm:py-24 bg-[#202225] border-y border-white/10">
     <div class="max-w-6xl mx-auto px-6">
       <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-rose-600 mb-3">Diferenciais</span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-mp-blue mb-3">Diferenciais MP</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">
           Por Que os Membros Nos Escolhem
         </h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="feature-card group bg-white/90 backdrop-blur-sm border border-rose-500/15 rounded-2xl p-8 text-center shadow-sm hover:shadow-xl hover:shadow-rose-500/10 hover:border-rose-400/60 transition-all duration-300 hover:-translate-y-2">
-          <div class="icon-box mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-50 to-orange-100 text-3xl shadow-inner group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+        <div class="feature-card group bg-mp-surface border border-white/10 rounded-2xl p-7 text-center shadow-lg hover:border-mp-blue/60 hover:shadow-mp-blue/15 transition-all duration-300 hover:-translate-y-2">
+          <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-mp-blue/15 border border-mp-blue/30 text-3xl group-hover:scale-110 transition-transform duration-300">
             ⚡
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5">Acesso Instantâneo</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-white mb-2.5">Acesso Instantâneo</h3>
+          <p class="text-sm text-slate-300/85 leading-relaxed">
             Comece em menos de 60 segundos. Sem espera, sem atrasos — acesse imediatamente.
           </p>
         </div>
 
-        <div class="feature-card group bg-white/90 backdrop-blur-sm border border-rose-500/15 rounded-2xl p-8 text-center shadow-sm hover:shadow-xl hover:shadow-rose-500/10 hover:border-rose-400/60 transition-all duration-300 hover:-translate-y-2">
-          <div class="icon-box mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-50 to-orange-100 text-3xl shadow-inner group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
+        <div class="feature-card group bg-mp-surface border border-white/10 rounded-2xl p-7 text-center shadow-lg hover:border-mp-red/60 hover:shadow-mp-red/15 transition-all duration-300 hover:-translate-y-2">
+          <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-mp-red/15 border border-mp-red/30 text-3xl group-hover:scale-110 transition-transform duration-300">
             🔒
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5">Seguro e Privado</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-white mb-2.5">Seguro e Privado</h3>
+          <p class="text-sm text-slate-300/85 leading-relaxed">
             Seus dados são protegidos com criptografia de padrão industrial e controles de privacidade.
           </p>
         </div>
 
-        <div class="feature-card group bg-white/90 backdrop-blur-sm border border-rose-500/15 rounded-2xl p-8 text-center shadow-sm hover:shadow-xl hover:shadow-rose-500/10 hover:border-rose-400/60 transition-all duration-300 hover:-translate-y-2">
-          <div class="icon-box mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-50 to-orange-100 text-3xl shadow-inner group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+        <div class="feature-card group bg-mp-surface border border-white/10 rounded-2xl p-7 text-center shadow-lg hover:border-mp-blue/60 hover:shadow-mp-blue/15 transition-all duration-300 hover:-translate-y-2">
+          <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-mp-blue/15 border border-mp-blue/30 text-3xl group-hover:scale-110 transition-transform duration-300">
             🕐
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5">Disponível 24/7</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-white mb-2.5">Disponível 24/7</h3>
+          <p class="text-sm text-slate-300/85 leading-relaxed">
             Acesso e suporte 24 horas por dia, sempre que você precisar — sem interrupções.
           </p>
         </div>
 
-        <div class="feature-card group bg-white/90 backdrop-blur-sm border border-rose-500/15 rounded-2xl p-8 text-center shadow-sm hover:shadow-xl hover:shadow-rose-500/10 hover:border-rose-400/60 transition-all duration-300 hover:-translate-y-2">
-          <div class="icon-box mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-50 to-orange-100 text-3xl shadow-inner group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
+        <div class="feature-card group bg-mp-surface border border-white/10 rounded-2xl p-7 text-center shadow-lg hover:border-mp-red/60 hover:shadow-mp-red/15 transition-all duration-300 hover:-translate-y-2">
+          <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-mp-red/15 border border-mp-red/30 text-3xl group-hover:scale-110 transition-transform duration-300">
             🎁
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5">Benefícios Exclusivos</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-white mb-2.5">Benefícios Exclusivos</h3>
+          <p class="text-sm text-slate-300/85 leading-relaxed">
             Desbloqueie recompensas e ofertas exclusivas para membros assim que você entrar.
           </p>
         </div>
@@ -182,36 +190,43 @@
     </div>
   </section>
 
-  <!-- CTA BANNER -->
-  <section class="relative py-24 sm:py-28 overflow-hidden">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="reveal relative rounded-3xl bg-gradient-to-br from-slate-950 via-rose-950 to-slate-900 p-10 sm:p-16 text-center text-white shadow-2xl shadow-rose-950/25 overflow-hidden">
-        <div class="cta-glow pointer-events-none"></div>
+  <!-- CTA BANNER (Clean White-Card Contrast Inspired by Megapari Modal) -->
+  <section class="relative py-20 sm:py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="reveal relative rounded-2xl bg-white text-slate-900 p-9 sm:p-14 text-center shadow-2xl shadow-black/40 overflow-hidden">
+        <!-- Top dual brand bar -->
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-mp-blue via-sky-500 to-mp-red"></div>
+
         <div class="relative z-10">
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight mb-4">
+          <span class="inline-block rounded-full bg-mp-blue/10 text-mp-blueDark border border-mp-blue/25 px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-4">
+            Acesso Oficial • Brasil
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-slate-900 mb-3">
             Pronto para Começar?
           </h2>
-          <p class="text-rose-100/80 text-base sm:text-lg max-w-xl mx-auto mb-9">
-            Entre agora e desbloqueie acesso completo em poucos segundos.
+          <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto mb-8">
+            Entre agora na MP Brasil e desbloqueie acesso completo em poucos segundos.
           </p>
-          <a href="https://trk.resiliencemedia.tech/c/6b06b9a400175d477857?aff=jimmy"
-            class="btn-primary-glow btn-shimmer group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-rose-500 via-red-500 to-orange-500 px-9 sm:px-11 py-4 sm:py-[18px] text-base sm:text-lg font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03]">
+          <button type="button" onclick="handleJoin()"
+            class="btn-primary-glow btn-shimmer cursor-pointer group inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-mp-red to-[#f0473a] px-9 sm:px-11 py-4 sm:py-[18px] text-base sm:text-lg font-bold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03]">
             <span>Entrar Agora — É Grátis</span>
             <span class="arrow inline-block transition-transform duration-200 group-hover:translate-x-1.5">→</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="py-10 border-t border-rose-500/15 bg-white">
+  <footer class="py-9 border-t border-white/10 bg-[#202225]">
     <div class="max-w-6xl mx-auto px-6 flex flex-col items-center gap-2 text-center">
-      <div class="font-display font-extrabold text-lg text-slate-900">
-        Mega<span class="text-rose-600">pari</span> Brazil
+      <div class="font-display font-extrabold text-lg text-white flex items-center gap-1">
+        <span>MP</span>
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-mp-red mx-0.5"></span>
+        <span class="text-mp-blue">BRASIL</span>
       </div>
-      <p class="text-slate-500 text-xs sm:text-sm">
-        © 2026 Megapari Brazil. Todos os direitos reservados.
+      <p class="text-slate-400 text-xs sm:text-sm">
+        © 2026 MP Brasil. Todos os direitos reservados.
       </p>
     </div>
   </footer>

@@ -1,19 +1,19 @@
+const MP_BRAZIL_URL = "https://trk.resiliencemedia.tech/c/6b06b9a400175d477857?aff=jimmy";
+
+function handleJoin() {
+  window.location.href = MP_BRAZIL_URL;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const navbar = document.getElementById("navbar");
 
-  // Elevate navbar on scroll
   const handleScroll = () => {
     if (!navbar) return;
-    if (window.scrollY > 16) {
-      navbar.classList.add("navbar-scrolled");
-    } else {
-      navbar.classList.remove("navbar-scrolled");
-    }
+    navbar.classList.toggle("navbar-scrolled", window.scrollY > 16);
   };
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
-  // Staggered scroll-reveal for hero elements, section titles, and feature cards
   const revealTargets = document.querySelectorAll(".reveal, .feature-card");
   const observer = new IntersectionObserver(
     (entries) => {
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   revealTargets.forEach((el, index) => {
     const delay = el.classList.contains("feature-card")
       ? (index % 4) * 90
-      : Math.min(index * 70, 350);
+      : Math.min(index * 70, 320);
     el.style.transitionDelay = `${delay}ms`;
     observer.observe(el);
   });
